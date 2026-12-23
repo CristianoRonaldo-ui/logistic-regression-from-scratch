@@ -38,6 +38,10 @@ class LogisticRegression:
             for row in features
         ]
 
+    def predict(self, features, threshold=0.5):
+        """Return 1 when the probability reaches the threshold, else 0."""
+        return [1 if p >= threshold else 0 for p in self.predict_proba(features)]
+
     def fit(self, features, labels):
         """Learn the weights and bias from the training data."""
         n = len(features)
