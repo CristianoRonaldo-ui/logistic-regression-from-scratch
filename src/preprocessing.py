@@ -40,3 +40,17 @@ def scale(features, means, stds):
     return [
         [(value - m) / s for value, m, s in zip(row, means, stds)] for row in features
     ]
+
+
+def stratified_k_fold(labels, k=5, seed=42):
+    """Return k lists of row indices with similar class ratios."""
+    rng = random.Random(seed)
+    folds = [[] for _ in range(k)]
+
+    for label in sorted(set(labels)):
+        indices = [i for i, y in enumerate(labels) if y == label]
+        rng.shuffle(indices)
+        for position, index in enumerate(indices):
+            folds[position % k].append(index)
+
+    return folds
